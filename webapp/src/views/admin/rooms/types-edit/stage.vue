@@ -14,7 +14,9 @@
 			bunt-icon-button(@click="deleteAlternativeStream(i)") delete-outline
 		bunt-button(@click="modules['livestream.native'].config.alternatives = modules['livestream.native'].config.alternatives || []; modules['livestream.native'].config.alternatives.push({label: '', hls_url: ''})") Add alternative stream
 	bunt-input(v-else-if="modules['livestream.youtube']", v-model="modules['livestream.youtube'].config.ytid", name="ytid", label="YouTube Video ID", :validation="v$.modules['livestream.youtube'].config.ytid")
-	bunt-input(v-else-if="modules['livestream.vimeo']", v-model="modules['livestream.vimeo'].config.vimeoid", name="vimeoid", label="Vimeo Video ID", :validation="v$.modules['livestream.vimeo'].config.ytid")
+	template(v-else-if="modules['livestream.vimeo']")
+		bunt-select(v-model="modules['livestream.vimeo'].config.vimeotype", name="vimeotype", label="Vimeo Video Type", :options="['event', 'video']")
+		bunt-input(v-model="modules['livestream.vimeo'].config.vimeoid", name="vimeoid", label="Vimeo Video ID", :validation="v$.modules['livestream.vimeo'].config.vimeoid")
 	bunt-input(v-else-if="modules['livestream.iframe']", v-model="modules['livestream.iframe'].config.url", name="iframe-player", label="Iframe player url", hint="iframe player should be autoplaying and support resizing to small sizes for background playing")
 	sidebar-addons(v-bind="$props")
 </template>

@@ -107,7 +107,11 @@ export default {
 						break
 					}
 					case 'livestream.vimeo': {
-						iframeUrl = `https://vimeo.com/event/${this.module.config.vimeoid}/embed/?dnt=1&vimeo_logo=false${this.autoplay ? '&autoplay=true' : ''}`
+						if (this.module.config.vimeotype === 'event') {
+							iframeUrl = `https://vimeo.com/event/${this.module.config.vimeoid}/embed/?dnt=1&vimeo_logo=false${this.autoplay ? '&autoplay=true' : ''}`
+						} else {
+							iframeUrl = `https://player.vimeo.com/video/${this.module.config.vimeoid}?dnt=1&vimeo_logo=false${this.autoplay ? '&autoplay=true' : ''}`
+						}
 						break
 					}
 				}
