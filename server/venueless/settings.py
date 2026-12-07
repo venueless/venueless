@@ -466,10 +466,43 @@ if SENTRY_DSN:
     from sentry_sdk.integrations.celery import CeleryIntegration
     from sentry_sdk.integrations.django import DjangoIntegration
 
+    def _scrub_request_body(event, hint):
+        # We replace top-level sensitive keys the way sentry-sdk 2.x used to
+        data = event.get("request", {}).get("data")
+        if isinstance(data, dict):
+            for key in data:
+                if isinstance(key, str) and any(
+                    term in key.lower()
+                    for term in (
+                        "password",
+                        "passwd",
+                        "secret",
+                        "token",
+                        "auth",
+                        "session",
+                        "csrf",
+                        "key",
+                        "credential",
+                        "cookie",
+                    )
+                ):
+                    data[key] = "[Filtered]"
+        return event
+
     sentry_sdk.init(
         dsn=SENTRY_DSN,
         integrations=[CeleryIntegration(), DjangoIntegration()],
-        send_default_pii=False,
+        # Keep the privacy level of sentry-sdk 2.x with send_default_pii=False
+        data_collection={
+            "user_info": False,
+            "cookies": {"mode": "off"},
+            "http_headers": {
+                "request": {"mode": "denylist", "terms": ["forwarded", "real-ip"]}
+            },
+            "http_bodies": ["incoming_request"],
+            "stack_frame_variables": {"mode": "denylist"},
+        },
+        before_send=_scrub_request_body,
         debug=DEBUG,
         release=VENUELESS_COMMIT,
         environment=VENUELESS_ENVIRONMENT,

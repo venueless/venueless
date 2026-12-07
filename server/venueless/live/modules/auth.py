@@ -110,7 +110,7 @@ class AuthModule(BaseModule):
         self._current_view = login_result.view
         if settings.SENTRY_DSN:
             scope = get_current_scope()
-            scope.user = {"id": str(self.consumer.user.id)}
+            scope.set_user({"id": str(self.consumer.user.id)})
 
         async with aredis() as redis:
             redis_read = await redis.hgetall(f"chat:read:{self.consumer.user.id}")
