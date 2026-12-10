@@ -58,6 +58,7 @@ export async function init (app) {
 		.init({
 			lng: localStorage.userLanguage || config.defaultLocale || config.locale || 'en',
 			fallbackLng: 'en',
+			returnEmptyString: true,
 			debug: ENV_DEVELOPMENT,
 			keySeparator: false,
 			nsSeparator: false,
