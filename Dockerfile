@@ -2,7 +2,7 @@ FROM python:3.14-bookworm
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-RUN curl -sL https://deb.nodesource.com/setup_20.x | bash && \
+RUN curl -sL https://deb.nodesource.com/setup_22.x | bash && \
     apt-get install -y --no-install-recommends \
             build-essential \
             git \
