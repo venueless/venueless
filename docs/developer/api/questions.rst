@@ -63,7 +63,7 @@ On creates and on updates, all people in the room who have the required access r
 
 To update a question (only permitted for moderators), send a message like this::
 
-    => ["question.update", 1234, {"room": 123, "id": "UUID", "state": "visible"}]
+    => ["question.update", 1234, {"id": "UUID", "state": "visible"}]
     <- ["success", 1234, {"question": {…}}]
     <= ["question.created_or_updated", {"question": {…}}]
 

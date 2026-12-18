@@ -67,8 +67,14 @@ def update_poll(**kwargs):
     # TODO: do we want to block updates after close/archive?
     poll = Poll.objects.get(pk=kwargs["id"], room=kwargs["room"])
     options = kwargs.pop("options", None)
+    permitted_fields = {
+        field.name
+        for field in Poll._meta.get_fields()
+        if field.name not in ("id", "cached_results", "room")
+    }
     for key, value in kwargs.items():
-        setattr(poll, key, value)
+        if key in permitted_fields:
+            setattr(poll, key, value)
     poll.save()
     if options:
         old_options = {

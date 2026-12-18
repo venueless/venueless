@@ -47,8 +47,14 @@ def get_questions(room, add_by_user=None, for_user=None, **kwargs):
 @database_sync_to_async
 def update_question(**kwargs):
     question = Question.objects.get(pk=kwargs["id"], room=kwargs["room"])
+    permitted_fields = {
+        field.name
+        for field in Question._meta.get_fields()
+        if field.name not in ("id", "world", "room", "sender", "moderator")
+    }
     for key, value in kwargs.items():
-        setattr(question, key, value)
+        if key in permitted_fields:
+            setattr(question, key, value)
     question.save()
     return question.serialize_public()
 
